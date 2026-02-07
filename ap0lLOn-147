@@ -1,0 +1,432 @@
+-- Rayfield olmadan kendi anahtar sistemimizi oluşturalım
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+
+-- Ana GUI'yi oluştur
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ZongliKeySystem"
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.DisplayOrder = 999
+
+-- Doğrudan CoreGui'ye ekle
+ScreenGui.Parent = game:GetService("CoreGui")
+
+-- Ana pencere
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 400, 0, 350)
+MainFrame.Position = UDim2.new(0.5, -200, 0.5, -175)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 8)
+UICorner.Parent = MainFrame
+
+-- Başlık çubuğu
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Size = UDim2.new(1, 0, 0, 40)
+TopBar.Position = UDim2.new(0, 0, 0, 0)
+TopBar.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+TopBar.BorderSizePixel = 0
+TopBar.Parent = MainFrame
+
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(1, -40, 1, 0)
+Title.Position = UDim2.new(0, 15, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "ZONGLI HUB"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 16
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TopBar
+
+local Subtitle = Instance.new("TextLabel")
+Subtitle.Name = "Subtitle"
+Subtitle.Size = UDim2.new(1, -40, 1, 0)
+Subtitle.Position = UDim2.new(0, 15, 0, 20)
+Subtitle.BackgroundTransparency = 1
+Subtitle.Text = "KEY SYSTEM"
+Subtitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+Subtitle.Font = Enum.Font.Gotham
+Subtitle.TextSize = 12
+Subtitle.TextXAlignment = Enum.TextXAlignment.Left
+Subtitle.Parent = TopBar
+
+-- Kapatma butonu
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"
+CloseButton.Size = UDim2.new(0, 30, 0, 30)
+CloseButton.Position = UDim2.new(1, -35, 0, 5)
+CloseButton.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+CloseButton.BorderSizePixel = 0
+CloseButton.Text = "×"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.TextSize = 20
+CloseButton.Parent = TopBar
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 4)
+CloseCorner.Parent = CloseButton
+
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- İçerik alanı
+local Content = Instance.new("Frame")
+Content.Name = "Content"
+Content.Size = UDim2.new(1, -30, 1, -70)
+Content.Position = UDim2.new(0, 15, 0, 55)
+Content.BackgroundTransparency = 1
+Content.Parent = MainFrame
+
+-- Anahtar giriş kutusu
+local KeyInputFrame = Instance.new("Frame")
+KeyInputFrame.Name = "KeyInputFrame"
+KeyInputFrame.Size = UDim2.new(1, 0, 0, 50)
+KeyInputFrame.Position = UDim2.new(0, 0, 0, 0)
+KeyInputFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+KeyInputFrame.BorderSizePixel = 0
+KeyInputFrame.Parent = Content
+
+local KeyInputCorner = Instance.new("UICorner")
+KeyInputCorner.CornerRadius = UDim.new(0, 6)
+KeyInputCorner.Parent = KeyInputFrame
+
+local KeyLabel = Instance.new("TextLabel")
+KeyLabel.Name = "KeyLabel"
+KeyLabel.Size = UDim2.new(1, -20, 0, 20)
+KeyLabel.Position = UDim2.new(0, 10, 0, 5)
+KeyLabel.BackgroundTransparency = 1
+KeyLabel.Text = "Key"
+KeyLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+KeyLabel.Font = Enum.Font.Gotham
+KeyLabel.TextSize = 12
+KeyLabel.TextXAlignment = Enum.TextXAlignment.Left
+KeyLabel.Parent = KeyInputFrame
+
+local KeyTextBox = Instance.new("TextBox")
+KeyTextBox.Name = "KeyTextBox"
+KeyTextBox.Size = UDim2.new(1, -20, 0, 20)
+KeyTextBox.Position = UDim2.new(0, 10, 0, 25)
+KeyTextBox.BackgroundTransparency = 1
+KeyTextBox.Text = ""
+KeyTextBox.PlaceholderText = "Enter your key here..."
+KeyTextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyTextBox.Font = Enum.Font.Gotham
+KeyTextBox.TextSize = 14
+KeyTextBox.TextXAlignment = Enum.TextXAlignment.Left
+KeyTextBox.ClearTextOnFocus = false
+KeyTextBox.Parent = KeyInputFrame
+
+-- Note/Bilgi alanı
+local NoteFrame = Instance.new("Frame")
+NoteFrame.Name = "NoteFrame"
+NoteFrame.Size = UDim2.new(1, 0, 0, 80)
+NoteFrame.Position = UDim2.new(0, 0, 0, 60)
+NoteFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+NoteFrame.BorderSizePixel = 0
+NoteFrame.Parent = Content
+
+local NoteCorner = Instance.new("UICorner")
+NoteCorner.CornerRadius = UDim.new(0, 6)
+NoteCorner.Parent = NoteFrame
+
+local NoteTitle = Instance.new("TextLabel")
+NoteTitle.Name = "NoteTitle"
+NoteTitle.Size = UDim2.new(1, -20, 0, 20)
+NoteTitle.Position = UDim2.new(0, 10, 0, 5)
+NoteTitle.BackgroundTransparency = 1
+NoteTitle.Text = "Get Key"
+NoteTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+NoteTitle.Font = Enum.Font.GothamBold
+NoteTitle.TextSize = 14
+NoteTitle.TextXAlignment = Enum.TextXAlignment.Left
+NoteTitle.Parent = NoteFrame
+
+local NoteText = Instance.new("TextLabel")
+NoteText.Name = "NoteText"
+NoteText.Size = UDim2.new(1, -20, 0, 50)
+NoteText.Position = UDim2.new(0, 10, 0, 25)
+NoteText.BackgroundTransparency = 1
+NoteText.Text = "👇 Join our Discord server to get the key! 👇"
+NoteText.TextColor3 = Color3.fromRGB(200, 200, 200)
+NoteText.Font = Enum.Font.Gotham
+NoteText.TextSize = 12
+NoteText.TextXAlignment = Enum.TextXAlignment.Left
+NoteText.TextYAlignment = Enum.TextYAlignment.Top
+NoteText.TextWrapped = true
+NoteText.Parent = NoteFrame
+
+-- Butonlar
+local ButtonsFrame = Instance.new("Frame")
+ButtonsFrame.Name = "ButtonsFrame"
+ButtonsFrame.Size = UDim2.new(1, 0, 0, 40)
+ButtonsFrame.Position = UDim2.new(0, 0, 0, 150)
+ButtonsFrame.BackgroundTransparency = 1
+ButtonsFrame.Parent = Content
+
+-- Discord butonu
+local DiscordButton = Instance.new("TextButton")
+DiscordButton.Name = "DiscordButton"
+DiscordButton.Size = UDim2.new(0.48, 0, 1, 0)
+DiscordButton.Position = UDim2.new(0, 0, 0, 0)
+DiscordButton.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+DiscordButton.BorderSizePixel = 0
+DiscordButton.Text = "GET KEY!"
+DiscordButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+DiscordButton.Font = Enum.Font.Gotham
+DiscordButton.TextSize = 18
+DiscordButton.Parent = ButtonsFrame
+
+local DiscordCorner = Instance.new("UICorner")
+DiscordCorner.CornerRadius = UDim.new(0, 6)
+DiscordCorner.Parent = DiscordButton
+
+-- Giriş butonu
+local SubmitButton = Instance.new("TextButton")
+SubmitButton.Name = "SubmitButton"
+SubmitButton.Size = UDim2.new(0.48, 0, 1, 0)
+SubmitButton.Position = UDim2.new(0.52, 0, 0, 0)
+SubmitButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+SubmitButton.BorderSizePixel = 0
+SubmitButton.Text = "VERIFY!"
+SubmitButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+SubmitButton.Font = Enum.Font.GothamBold
+SubmitButton.TextSize = 18
+SubmitButton.Parent = ButtonsFrame
+
+local SubmitCorner = Instance.new("UICorner")
+SubmitCorner.CornerRadius = UDim.new(0, 6)
+SubmitCorner.Parent = SubmitButton
+
+-- Hata mesajı
+local ErrorLabel = Instance.new("TextLabel")
+ErrorLabel.Name = "ErrorLabel"
+ErrorLabel.Size = UDim2.new(1, 0, 0, 20)
+ErrorLabel.Position = UDim2.new(0, 0, 0, 200)
+ErrorLabel.BackgroundTransparency = 1
+ErrorLabel.Text = ""
+ErrorLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+ErrorLabel.Font = Enum.Font.Gotham
+ErrorLabel.TextSize = 12
+ErrorLabel.TextXAlignment = Enum.TextXAlignment.Center
+ErrorLabel.Visible = false
+ErrorLabel.Parent = Content
+
+-- Pencereyi sürüklenebilir yap
+local dragging = false
+local dragStart = nil
+local startPos = nil
+
+TopBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = input.Position - dragStart
+        MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+-- Discord butonu işlevi
+DiscordButton.MouseButton1Click:Connect(function()
+    local discordLink = "https://discord.gg/hHd6vtKM"
+    
+    -- Clipboard için farklı yöntemler dene
+    local copied = false
+    
+    -- Method 1: setclipboard
+    if not copied then
+        local success = pcall(function()
+            if setclipboard then
+                setclipboard(discordLink)
+                copied = true
+            end
+        end)
+    end
+    
+    -- Method 2: writeclipboard
+    if not copied then
+        local success = pcall(function()
+            if writeclipboard then
+                writeclipboard(discordLink)
+                copied = true
+            end
+        end)
+    end
+    
+    -- Method 3: toclipboard
+    if not copied then
+        local success = pcall(function()
+            if toclipboard then
+                toclipboard(discordLink)
+                copied = true
+            end
+        end)
+    end
+    
+    -- Bildirim göster
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "ZONGLI HUB",
+        Text = copied and "Discord link copied to clipboard!" or "Discord: " .. discordLink,
+        Duration = 5
+    })
+    
+    -- Buton animasyonu
+    DiscordButton.BackgroundColor3 = Color3.fromRGB(68, 81, 222)
+    task.wait(0.1)
+    DiscordButton.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+end)
+
+-- Geçerli anahtarlar
+local validKeys = {
+    "2935mena"
+    
+}
+
+-- Script yükleme fonksiyonu (güvenli)
+local function loadExternalScript()
+    local scriptUrl = "https://raw.githubusercontent.com/musmius/dadadadadadadadadadadada/main/brrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    
+    -- Güvenli yükleme
+    local success, errorMsg = pcall(function()
+        -- Önce scripti indir
+        local response
+        local httpSuccess, httpError = pcall(function()
+            response = game:HttpGet(scriptUrl, true)
+        end)
+        
+        if not httpSuccess then
+            error("Failed to download script: " .. tostring(httpError))
+        end
+        
+        if not response or response == "" then
+            error("Script is empty or not found")
+        end
+        
+        -- Scripti çalıştır
+        local loadSuccess, loadError = loadstring(response)
+        if loadSuccess then
+            loadSuccess()
+        else
+            error("Failed to load script: " .. tostring(loadError))
+        end
+    end)
+    
+    if not success then
+        warn("Script loading failed: " .. errorMsg)
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "ZONGLI HUB - ERROR",
+            Text = "Failed to load script. Please check console.",
+            Duration = 5
+        })
+    end
+end
+
+-- Giriş butonu işlevi
+SubmitButton.MouseButton1Click:Connect(function()
+    local enteredKey = string.gsub(KeyTextBox.Text or "", "%s+", "") -- Boşlukları temizle
+    
+    if enteredKey == "" then
+        ErrorLabel.Text = "Please enter a key!"
+        ErrorLabel.Visible = true
+        task.wait(2)
+        ErrorLabel.Visible = false
+        return
+    end
+    
+    -- Anahtar kontrolü
+    local isValid = false
+    for _, validKey in pairs(validKeys) do
+        if enteredKey == validKey then
+            isValid = true
+            break
+        end
+    end
+    
+    if isValid then
+        ErrorLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+        ErrorLabel.Text = "✅ Key verified! Loading script..."
+        ErrorLabel.Visible = true
+        
+        -- Buton animasyonu
+        SubmitButton.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        SubmitButton.Text = "LOADING..."
+        
+        task.wait(1)
+        
+        -- GUI'yi kaldır
+        ScreenGui:Destroy()
+        
+        -- Scripti yükle
+        loadExternalScript()
+    else
+        ErrorLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+        ErrorLabel.Text = "❌ Invalid key! Please check and try again."
+        ErrorLabel.Visible = true
+        
+        -- Hata animasyonu
+        SubmitButton.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+        task.wait(0.2)
+        SubmitButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+        
+        task.wait(2)
+        ErrorLabel.Visible = false
+    end
+end)
+
+-- Enter tuşu ile de submit et
+KeyTextBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        SubmitButton.MouseButton1Click()
+    end
+end)
+
+-- Buton hover efekti
+DiscordButton.MouseEnter:Connect(function()
+    DiscordButton.BackgroundColor3 = Color3.fromRGB(98, 111, 252)
+end)
+
+DiscordButton.MouseLeave:Connect(function()
+    DiscordButton.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+end)
+
+SubmitButton.MouseEnter:Connect(function()
+    SubmitButton.BackgroundColor3 = Color3.fromRGB(0, 190, 255)
+end)
+
+SubmitButton.MouseLeave:Connect(function()
+    SubmitButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+end)
+
+-- Animasyonla açılma
+MainFrame.Size = UDim2.new(0, 0, 0, 0)
+MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainFrame.BackgroundTransparency = 1
+
+local openTween = TweenService:Create(
+    MainFrame,
+    TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+    {Size = UDim2.new(0, 400, 0, 350), Position = UDim2.new(0.5, -200, 0.5, -175), BackgroundTransparency = 0}
+)
+
+openTween:Play()
